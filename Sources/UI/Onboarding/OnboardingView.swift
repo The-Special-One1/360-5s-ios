@@ -12,10 +12,16 @@ struct OnboardingView: View {
             Spacer()
 
             if step == 0 {
-                VStack(spacing: 14) {
-                    Text("360/5s")
-                        .font(.system(size: 44, weight: .bold, design: .rounded))
-                        .foregroundColor(Tokens.textPrimary)
+                VStack(spacing: 18) {
+                    Image("BrandImagotipo")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(maxWidth: 260)
+                        .padding(18)
+                        .background(Color(hex: 0xF7F7F7))
+                        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+                        .shadow(color: .black.opacity(0.45), radius: 18, y: 10)
+
                     Text("A year. Five seconds a day.")
                         .font(.headline)
                         .foregroundColor(Tokens.accent)
