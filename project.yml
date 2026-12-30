@@ -1,0 +1,55 @@
+name: ThreeSixtyFiveS
+options:
+  bundleIdPrefix: com.threesixtyfives
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    PRODUCT_NAME: "360-5s"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    ENABLE_BITCODE: NO
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+targets:
+  ThreeSixtyFiveS:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    info:
+      path: Resources/Info.plist
+      properties:
+        CFBundleDisplayName: "360/5s"
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        UILaunchScreen:
+          UIColorName: ""
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSCameraUsageDescription: "A app 360/5s precisa da câmara para gravar o seu clipe diário de 5 segundos."
+        NSMicrophoneUsageDescription: "A app 360/5s precisa do microfone para captar áudio junto com o vídeo (opcional)."
+        NSPhotoLibraryAddUsageDescription: "Permite guardar os clipes e filmes exportados na Fototeca do iPhone."
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.threesixtyfives.app
+  ThreeSixtyFiveSTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: ThreeSixtyFiveS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.threesixtyfives.app.tests
+        GENERATE_INFOPLIST_FILE: YES
