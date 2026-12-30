@@ -1,0 +1,51 @@
+name: Build iOS (Unsigned IPA)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-ios:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Run unit tests (Simulator)
+        run: |
+          xcodebuild test \
+            -project ThreeSixtyFiveS.xcodeproj \
+            -scheme ThreeSixtyFiveS \
+            -destination 'platform=iOS Simulator,name=iPhone 15' \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Build unsigned Release .app
+        run: |
+          xcodebuild build \
+            -project ThreeSixtyFiveS.xcodeproj \
+            -scheme ThreeSixtyFiveS \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/360-5s.app Payload/
+          zip -r 360-5s-unsigned.ipa Payload
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 360-5s-unsigned-ipa
+          path: 360-5s-unsigned.ipa
