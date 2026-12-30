@@ -120,6 +120,11 @@ struct SettingsView: View {
 
                 Section("Sobre") {
                     HStack {
+                        Text("Autor")
+                        Spacer()
+                        Text("Santo António").foregroundColor(Tokens.textPrimary)
+                    }
+                    HStack {
                         Text("Versão")
                         Spacer()
                         Text(AppConstants.engineVersion).foregroundColor(Tokens.textMuted)
@@ -128,6 +133,14 @@ struct SettingsView: View {
                         Text("Pipeline")
                         Spacer()
                         Text("Não-destrutivo (sidecar JSON)").foregroundColor(Tokens.textMuted)
+                    }
+                    Link(destination: URL(string: "https://github.com/The-Special-One1/360-5s-ios")!) {
+                        HStack {
+                            Text("Código & Suporte (GitHub)")
+                            Spacer()
+                            Image(systemName: "arrow.up.right.square")
+                                .foregroundColor(Tokens.accent)
+                        }
                     }
                 }
             }
