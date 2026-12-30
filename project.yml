@@ -14,9 +14,17 @@ settings:
     TARGETED_DEVICE_FAMILY: "1"
     IPHONEOS_DEPLOYMENT_TARGET: "16.0"
     ENABLE_BITCODE: NO
-    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     DEVELOPMENT_TEAM: ""
     CODE_SIGN_STYLE: Automatic
+schemes:
+  ThreeSixtyFiveS:
+    build:
+      targets:
+        ThreeSixtyFiveS: all
+        ThreeSixtyFiveSTests: [test]
+    test:
+      targets:
+        - name: ThreeSixtyFiveSTests
 targets:
   ThreeSixtyFiveS:
     type: application
